@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog - Clock</title>
+    <style>
+        /* General Reset and Box-Sizing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Body Styling for Centering */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #1a1a1a;
+        }
+
+        /* Clock Container Styling (The Face) */
+        .clock {
+            background: #2c2c2c;
+            height: 500px;
+            width: 500px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow:
+                10px 10px 30px rgba(0, 0, 0, 0.7),
+                -10px -10px 30px rgba(70, 70, 70, 0.2),
+                inset 5px 5px 15px rgba(0, 0, 0, 0.5),
+                inset -5px -5px 15px rgba(45, 45, 45, 0.2);
+            border: 5px solid #444;
+        }
+
+        /* Number Positioning and Styling */
+        .number {
+            transform: rotate(calc(30deg * var(--n)));
+            position: absolute;
+            text-align: center;
+            inset: 15px;
+            font-size: 36px;
+            font-weight: 500;
+            color: #e0e0e0;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .number b {
+            transform: rotate(calc(-30deg * var(--n)));
+            display: inline-block;
+        }
+
+        /* Center Dot Styling */
+        .middle-dot {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background-color: #ff5722;
+            position: absolute;
+            z-index: 10;
+            border: 3px solid #e0e0e0;
+        }
+
+        /* Hand Base Styles */
+        .hour-hand,
+        .minute-hand,
+        .second-hand {
+            --rotate: 0;
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform: translate(-50%) rotate(calc(var(--rotate) * 1deg));
+            transform-origin: bottom;
+            transition: transform 0.07s cubic-bezier(0.4, 2.3, 0.6, 1);
+            border-radius: 10px;
+        }
+
+        /* Hour Hand Specific Styling */
+        .hour-hand {
+            width: 10px;
+            height: 110px;
+            background-color: #e0e0e0;
+            z-index: 3;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Minute Hand Specific Styling */
+        .minute-hand {
+            width: 8px;
+            height: 160px;
+            background-color: #b3d9ff;
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Second Hand Specific Styling (The most vibrant one) */
+        .second-hand {
+            width: 4px;
+            height: 220px;
+            background-color: #ff5722;
+            z-index: 4;
+            box-shadow: 0 0 15px rgba(255, 87, 34, 0.8);
+            clip-path: polygon(50% 0%, 100% 10%, 100% 90%, 50% 100%, 0% 90%, 0% 10%);
+            border-radius: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="clock">
+        <div class="number" style="--n:1"><b>1</b></div>
+        <div class="number" style="--n:2"><b>2</b></div>
+        <div class="number" style="--n:3"><b>3</b></div>
+        <div class="number" style="--n:4"><b>4</b></div>
+        <div class="number" style="--n:5"><b>5</b></div>
+        <div class="number" style="--n:6"><b>6</b></div>
+        <div class="number" style="--n:7"><b>7</b></div>
+        <div class="number" style="--n:8"><b>8</b></div>
+        <div class="number" style="--n:9"><b>9</b></div>
+        <div class="number" style="--n:10"><b>10</b></div>
+        <div class="number" style="--n:11"><b>11</b></div>
+        <div class="number" style="--n:12"><b>12</b></div>
+        <div class="hour-hand" id="hour-hand"></div>
+        <div class="minute-hand" id="minute-hand"></div>
+        <div class="second-hand" id="second-hand"></div>
+        <div class="middle-dot"></div>
+    </div>
+    <script>
+        const hourHand = document.getElementById('hour-hand');
+        const minuteHand = document.getElementById('minute-hand');
+        const secondHand = document.getElementById('second-hand');
+
+        const clockTick = () => {
+            const date = new Date();
+            const seconds = date.getSeconds() / 60;
+            const minutes = (seconds + date.getMinutes()) / 60;
+            const hours = (minutes + date.getHours()) / 12;
+
+            rotateClockhand(secondHand, seconds);
+            rotateClockhand(minuteHand, minutes);
+            rotateClockhand(hourHand, hours);
+        }
+
+        const rotateClockhand = (element, rotation) => {
+            element.style.setProperty('--rotate', rotation * 360);
+        }
+
+        setInterval(clockTick, 1000);
+
+
+    </script>
+</body>
+
+</html>
